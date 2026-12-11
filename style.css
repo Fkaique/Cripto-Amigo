@@ -1,12 +1,66 @@
+/* Cripto Amigo — tema "cofre crypto": fundo escuro, moeda laranja e brilho mint */
+:root {
+    --bg: #05070d;
+    --bg-2: #0a0f1c;
+    --surface: #0d1526;
+    --surface-2: #131e33;
+    --border: rgba(255, 255, 255, .09);
+    --text: #eef2f8;
+    --muted: #93a1b8;
+    --coin: #f7931a;          /* laranja Bitcoin */
+    --coin-2: #ffb703;        /* dourado da moeda */
+    --mint: #2ee6a8;          /* verde "cripto" */
+    --radius: 20px;
+    --shadow: 0 24px 60px rgba(0, 0, 0, .55);
+}
+
 *, html {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background:
+        radial-gradient(600px 340px at 85% -5%, rgba(247, 147, 26, .16), transparent 60%),
+        radial-gradient(700px 420px at -10% 110%, rgba(46, 230, 168, .10), transparent 60%),
+        linear-gradient(180deg, var(--bg-2), var(--bg));
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100dvh;
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* ---------- Topo ---------- */
 nav {
-    padding: 10px;
-    box-shadow: 0 5px 20px black;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .75rem;
+    padding: .9rem clamp(1rem, 4vw, 2rem);
+    padding-top: calc(.9rem + env(safe-area-inset-top));
+    background: rgba(5, 7, 13, .72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .45);
+    position: sticky;
+    top: 0;
+    z-index: 10;
 }
 
 nav ul {
@@ -15,53 +69,274 @@ nav ul {
     gap: 10px;
 }
 
-nav li {
-    list-style: none;
-    
-}
+nav li { list-style: none; }
 
-a {
+nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    color: var(--text);
     text-decoration: none;
 }
 
-.section {
-    width: 100%;
-    padding: 50px;
-    text-align: center;
-}
-.sorteio {
-    margin: 10px;
+nav h2 {
+    font-size: clamp(1.15rem, 4.5vw, 1.5rem);
+    letter-spacing: .02em;
 }
 
-.buttons {
+/* Moeda ₿ do logo / dos chips de nome */
+.logo-coin {
+    display: inline-grid;
+    place-items: center;
+    width: 2.35rem;
+    height: 2.35rem;
+    flex: none;
+    border-radius: 50%;
+    font-weight: 800;
+    font-size: 1.3rem;
+    line-height: 1;
+    color: #1a1000;
+    background: radial-gradient(circle at 32% 28%, #ffd97a, var(--coin-2) 45%, var(--coin));
+    box-shadow: 0 0 0 2px rgba(255, 183, 3, .35), 0 6px 18px rgba(247, 147, 26, .45);
+}
+
+.install-btn {
+    min-height: 44px;
+    padding: .55rem 1.1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 183, 3, .55);
+    background: rgba(255, 183, 3, .12);
+    color: var(--coin-2);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+.install-btn:active { transform: scale(.97); }
+
+/* ---------- Cartão principal ---------- */
+.section {
+    width: min(100% - 2rem, 680px);
+    margin: clamp(1rem, 4vw, 2.5rem) auto;
+    padding: clamp(1.25rem, 5vw, 2.5rem);
+    text-align: center;
+    background: linear-gradient(180deg, var(--surface-2), var(--surface));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.subtitle {
+    color: var(--muted);
+    line-height: 1.55;
+    max-width: 46ch;
+    margin: 0 auto 1.5rem;
+}
+
+/* ---------- Campo de nome ---------- */
+.nome-form { width: 100%; }
+
+#nome {
     width: 100%;
-    padding: 10px;
+    min-height: 54px;
+    padding: .8rem 1.1rem;
+    text-align: center;
+    /* >=16px evita o zoom automático do iOS ao focar */
+    font-size: 1rem;
+    font-family: inherit;
+    color: var(--text);
+    background: rgba(0, 0, 0, .35);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+#nome::placeholder { color: var(--muted); }
+#nome:focus {
+    border-color: var(--coin);
+    box-shadow: 0 0 0 4px rgba(247, 147, 26, .22);
+}
+
+.hint {
+    margin-top: .6rem;
+    font-size: .85rem;
+    color: var(--muted);
+}
+
+kbd {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .78em;
+    padding: .15em .5em;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    border-bottom-width: 2px;
+    background: rgba(255, 255, 255, .08);
+    color: var(--text);
+}
+
+/* ---------- Lista de nomes (chips) ---------- */
+.contador {
+    min-height: 1.3em;
+    margin-top: 1.2rem;
+    font-size: .9rem;
+    font-weight: 700;
+    color: var(--mint);
 }
 
 .nomes {
-    margin: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .55rem;
+    margin: .45rem 0 1.4rem;
 }
 
-.button {
-    width: 100px;
-    min-height: 30px;
-    background-color: rgb(214, 214, 214);
-    border-width: .1px;
-    transition: all .5s;
-    display: block;
-    margin: 10px auto;
+.nomes:empty::before {
+    content: "Nenhum nome adicionado ainda…";
+    color: var(--muted);
+    font-size: .95rem;
 }
-.button:hover {
-    background-color: rgb(146, 146, 146);
+
+.nomes .nome {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    max-width: 100%;
+    padding: .5rem .95rem .5rem .65rem;
+    border-radius: 999px;
+    background: rgba(46, 230, 168, .10);
+    border: 1px solid rgba(46, 230, 168, .35);
+    color: var(--text);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.nomes .nome::before {
+    content: "₿";
+    display: inline-grid;
+    place-items: center;
+    width: 1.45em; height: 1.45em;
+    flex: none;
+    border-radius: 50%;
+    font-size: .8rem;
+    font-weight: 800;
+    color: #1a1000;
+    background: radial-gradient(circle at 32% 28%, #ffd97a, var(--coin-2) 45%, var(--coin));
+}
+
+/* ---------- Botões de ação ---------- */
+.actions {
+    display: flex;
+    gap: .8rem;
+    flex-wrap: wrap;
+}
+
+#adicionar, #sorteio, .button {
+    font-family: inherit;
+    font-weight: 800;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: transform .12s, filter .2s, background-color .2s;
 }
 
 #adicionar, #sorteio {
-    height: 30px;
-    width: 100px;
+    flex: 1 1 10rem;
+    min-height: 54px;
+    padding: .8rem 1.5rem;
+    font-size: 1.05rem;
+    text-transform: capitalize;
 }
 
-#nome {
-    width: 200px;
-    height: 30px;
-    text-align: center;
+#adicionar {
+    color: #1a1000;
+    border: none;
+    background: linear-gradient(135deg, var(--coin-2), var(--coin));
+    box-shadow: 0 10px 26px rgba(247, 147, 26, .35);
+}
+
+#sorteio {
+    color: var(--mint);
+    background: rgba(46, 230, 168, .10);
+    border: 1.5px solid rgba(46, 230, 168, .5);
+}
+#sorteio:hover { background: rgba(46, 230, 168, .18); }
+#adicionar:hover { filter: brightness(1.07); }
+
+#adicionar:active, #sorteio:active, .button:active { transform: scale(.97); }
+
+#adicionar:focus-visible, #sorteio:focus-visible,
+.button:focus-visible, .install-btn:focus-visible {
+    outline: 3px solid var(--mint);
+    outline-offset: 2px;
+}
+
+.feedback {
+    min-height: 1.5em;
+    margin-top: .9rem;
+    color: var(--coin-2);
+    font-weight: 600;
+}
+
+/* ---------- Botões de download do sorteio ---------- */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    gap: .7rem;
+    width: 100%;
+    margin-top: 1.2rem;
+    padding: 0;
+}
+.buttons:empty { margin-top: 0; }
+
+.button {
+    width: 100%;
+    min-height: 54px;
+    padding: .8rem 1rem;
+    font-size: 1rem;
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1.5px solid rgba(255, 183, 3, .45);
+    overflow-wrap: anywhere;
+}
+.button:hover {
+    background: rgba(255, 183, 3, .14);
+    border-color: var(--coin-2);
+}
+
+/* "Baixar todos" ocupa a primeira linha inteira, em destaque */
+.button.download-all {
+    grid-column: 1 / -1;
+    color: #1a1000;
+    border: none;
+    background: linear-gradient(135deg, var(--coin-2), var(--coin));
+    box-shadow: 0 10px 26px rgba(247, 147, 26, .35);
+}
+.button.download-all:hover {
+    background: linear-gradient(135deg, var(--coin-2), var(--coin));
+    filter: brightness(1.07);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 480px) {
+    .section {
+        width: calc(100% - 1.25rem);
+        margin-top: .75rem;
+        border-radius: 18px;
+    }
+
+    /* Botões ocupam a largura toda: alvo de toque confortável */
+    .actions { flex-direction: column; }
+    #adicionar, #sorteio { width: 100%; flex: none; }
+
+    .buttons { grid-template-columns: 1fr; }
+
+    .logo-coin { width: 2rem; height: 2rem; font-size: 1.1rem; }
+}
+
+@media (max-width: 340px) {
+    .section { padding: 1rem .8rem; }
+    nav h2 { font-size: 1.05rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
 }
