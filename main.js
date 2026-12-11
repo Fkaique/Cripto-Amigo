@@ -47,7 +47,7 @@ function sortear(){
     for (let i = 0; i < arrayNomes.length; i++) {
         escolhidos.set(arrayNomes[i], arraySorteado[i])
     }
-    let desafios = [" ",'contrario', 'mimica', 'historia','desenho']
+    let desafios = ['contrario', 'mimica', 'historia','desenho']
     escolhidos.forEach(e=>{
         let randomizando = Math.random() * desafios.length;
         while(randomizando==" "){
