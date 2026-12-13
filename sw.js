@@ -1,7 +1,7 @@
 // Service worker do Cripto Amigo (PWA)
 // Estratégia: navegação network-first (com fallback para o cache) e
 // arquivos estáticos cache-first com atualização em segundo plano.
-const CACHE_NAME = 'cripto-amigo-v2'
+const CACHE_NAME = 'cripto-amigo-v9'
 
 const APP_SHELL = [
     './',
@@ -9,11 +9,7 @@ const APP_SHELL = [
     './style.css',
     './main.js',
     './manifest.json',
-    './favicon.svg',
-    './icons/icon-192.png',
-    './icons/icon-512.png',
-    './icons/icon-maskable-512.png',
-    './icons/apple-touch-icon.png'
+    './criptoicon.svg'
 ]
 
 self.addEventListener('install', (event) => {

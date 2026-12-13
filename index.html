@@ -3,7 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description" content="Cripto Amigo: adicione os nomes, sorteie quem presenteia quem e baixe seu desafio secreto.">
+
+    <!-- SEO -->
+    <title>Cripto Amigo | Amigo Secreto Online Grátis (Download ZIP)</title>
+    <meta name="description" content="Sorteie seu amigo secreto online grátis: adicione os nomes, ninguém tira a si mesmo e baixe cada arquivo secreto em HTML ou PDF, ou todos em um único .zip. Sem cadastro.">
+    <meta name="keywords" content="amigo secreto, sorteio de amigo secreto online, cripto amigo, amigo secreto grátis, sorteio online, baixar amigo secreto zip">
+    <meta name="author" content="Cripto Amigo">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <!-- Canonical e URLs sociais relativas: após definir o domínio de produção
+         (Vercel), troque "./" e "og-image.png" pelas URLs absolutas equivalentes. -->
+    <link rel="canonical" href="./">
+    <link rel="alternate" hreflang="pt-BR" href="./">
+    <link rel="alternate" hreflang="x-default" href="./">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Cripto Amigo">
+    <meta property="og:title" content="Cripto Amigo | Amigo Secreto Online Grátis (Download ZIP)">
+    <meta property="og:description" content="Adicione os nomes, sorteie quem presenteia quem — ninguém tira a si mesmo — e baixe cada arquivo secreto em HTML ou PDF, ou todos em um único .zip.">
+    <meta property="og:url" content="./">
+    <meta property="og:image" content="og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Cripto Amigo — sorteio de amigo secreto online grátis">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cripto Amigo | Amigo Secreto Online Grátis">
+    <meta name="twitter:description" content="Sorteie seu amigo secreto online: ninguém tira a si mesmo e você baixa todos os arquivos secretos em um único .zip.">
+    <meta name="twitter:image" content="og-image.png">
+    <meta name="twitter:image:alt" content="Cripto Amigo — sorteio de amigo secreto online grátis">
+
+    <!-- Dados estruturados (schema.org) para o Google entender o app -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Cripto Amigo",
+        "alternateName": "Sorteio de Amigo Secreto Online",
+        "description": "Sorteio de amigo secreto online e gratuito. Adicione os participantes, ninguém tira a si mesmo e baixe cada arquivo secreto em HTML ou PDF, ou todos em um único .zip.",
+        "applicationCategory": "EntertainmentApplication",
+        "operatingSystem": "Qualquer sistema com navegador moderno",
+        "browserRequirements": "Requer JavaScript",
+        "inLanguage": "pt-BR",
+        "isAccessibleForFree": true,
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "BRL"
+        },
+        "featureList": [
+            "Adicionar nomes pressionando Enter",
+            "Sorteio em que ninguém tira a si mesmo",
+            "Download individual dos arquivos secretos em HTML estilizado ou PDF",
+            "Download de todos os arquivos em um único .zip",
+            "Funciona offline como PWA instalável"
+        ]
+    }
+    </script>
+
     <meta name="theme-color" content="#05070d">
 
     <!-- PWA -->
@@ -12,17 +71,17 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Cripto Amigo">
-    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" type="image/svg+xml" href="criptoicon.svg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="criptoicon.svg">
 
     <link rel="stylesheet" href="style.css">
-    <title>Cripto Amigo</title>
 </head>
 <body>
     <nav>
         <ul>
-            <li><a href="#"><span class="logo-coin" aria-hidden="true"><img src="/favicon.svg" alt=""></span><h2>Cripto Amigo</h2></a></li>
+            <li><a href="./"><span class="logo-coin" aria-hidden="true"><img src="criptoicon.svg" width="32" height="32" alt=""></span><h1>Cripto Amigo</h1></a></li>
         </ul>
         <button type="button" id="instalar" class="install-btn" hidden>Instalar app</button>
     </nav>
@@ -51,7 +110,88 @@
         <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
 
         <div class="buttons" id="buttons"></div>
+
+        <noscript>
+            <p class="feedback">Ative o JavaScript para adicionar os nomes e realizar o sorteio do amigo secreto.</p>
+        </noscript>
     </main>
+
+    <footer class="footer">
+        <p><strong>Cripto Amigo</strong> é um sorteio de amigo secreto online, gratuito e sem cadastro: adicione os participantes, sorteie quem presenteia quem — ninguém tira a si mesmo — e baixe cada arquivo secreto em <code>HTML</code> ou <code>PDF</code> ou todos de uma vez em <code>.zip</code>, direto do celular.</p>
+        <p>Como funciona: 1) adicione os nomes (Enter) · 2) toque em Sortear · 3) baixe seu arquivo secreto.</p>
+    </footer>
+
+    <!-- Botão flutuante: abre o editor da mensagem -->
+    <button type="button" id="abrir-editor" class="fab" aria-haspopup="dialog" aria-controls="editor-modal">
+        <span aria-hidden="true">✎</span>
+        <span>Editar mensagem</span>
+    </button>
+
+    <!-- Modal: texto dos arquivos + menu lateral de desafios -->
+    <div id="editor-modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="editor-titulo">
+        <div class="modal-backdrop" id="modal-backdrop"></div>
+        <div class="modal-box">
+            <header class="modal-header">
+                <div>
+                    <h2 id="editor-titulo">Mensagem dos arquivos</h2>
+                    <p>Esse é o texto que vai aparecer dentro dos arquivos baixados.</p>
+                </div>
+                <button type="button" id="fechar-editor" class="modal-close" aria-label="Fechar">×</button>
+            </header>
+
+            <div class="modal-body">
+                <section class="modal-main">
+                    <label for="mensagem-modelo">Texto</label>
+
+                    <div class="insert-bar">
+                        <span>Inserir no texto:</span>
+                        <button type="button" id="inserir-amigo-secreto" class="insert-btn insert-amigo" data-inserir="(amigo secreto)">(amigo secreto)</button>
+                        <button type="button" id="inserir-desafio" class="insert-btn insert-desafio" data-inserir="(desafio)">(desafio)</button>
+                    </div>
+
+                    <textarea id="mensagem-modelo" rows="7" maxlength="1000"
+                              placeholder="O seu amigo secreto é (amigo secreto), e seu desafio é (desafio)"></textarea>
+
+                    <p class="modal-preview">Prévia: <span id="previa-mensagem"></span></p>
+
+                    <div class="formato-opcoes">
+                        <span class="formato-label" id="formato-label">Formato do arquivo:</span>
+                        <div class="segmented" role="group" aria-labelledby="formato-label">
+                            <button type="button" id="formato-html" class="segmented-option ativo" aria-pressed="true">HTML</button>
+                            <button type="button" id="formato-pdf" class="segmented-option" aria-pressed="false">PDF</button>
+                        </div>
+
+                        <label class="destacar-opcao" for="destacar-variaveis">
+                            <input type="checkbox" id="destacar-variaveis">
+                            <span>Dar destaque ao amigo secreto e ao desafio</span>
+                        </label>
+                        <p class="opcoes-hint">Com o destaque ligado, os valores aparecem coloridos e em negrito nos arquivos (laranja para o amigo, verde para o desafio).</p>
+                    </div>
+                </section>
+
+                <aside class="modal-side" aria-labelledby="desafios-titulo">
+                    <h3 id="desafios-titulo">Desafios</h3>
+                    <p class="side-hint">Um desafio é sorteado para cada participante.</p>
+
+                    <ul id="lista-desafios" class="desafios-lista"></ul>
+
+                    <form id="form-desafio" class="desafio-form">
+                        <label class="sr-only" for="novo-desafio">Novo desafio</label>
+                        <input type="text" id="novo-desafio" placeholder="Novo desafio"
+                               autocomplete="off" maxlength="80">
+                        <button type="submit" id="adicionar-desafio">Adicionar</button>
+                    </form>
+
+                    <p id="desafio-feedback" class="modal-feedback" role="status" aria-live="polite"></p>
+                </aside>
+            </div>
+
+            <footer class="modal-actions">
+                <button type="button" id="cancelar-editor" class="btn-cancel">Cancelar</button>
+                <button type="button" id="salvar-editor" class="btn-save">Salvar</button>
+            </footer>
+        </div>
+    </div>
 
     <script src="main.js"></script>
 </body>

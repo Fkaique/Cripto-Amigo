@@ -79,25 +79,26 @@ nav a {
     text-decoration: none;
 }
 
-nav h2 {
+nav h1 {
     font-size: clamp(1.15rem, 4.5vw, 1.5rem);
     letter-spacing: .02em;
 }
 
-/* Moeda ₿ do logo / dos chips de nome */
+/* Ícone do logo (criptoicon.svg) */
 .logo-coin {
     display: inline-grid;
     place-items: center;
     width: 2.35rem;
     height: 2.35rem;
     flex: none;
-    border-radius: 50%;
-    font-weight: 800;
-    font-size: 1.3rem;
-    line-height: 1;
-    color: #1a1000;
-    background: radial-gradient(circle at 32% 28%, #ffd97a, var(--coin-2) 45%, var(--coin));
-    box-shadow: 0 0 0 2px rgba(255, 183, 3, .35), 0 6px 18px rgba(247, 147, 26, .45);
+}
+
+/* criptoicon.svg (pixel art) dentro da bolha do logo */
+.logo-coin img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    image-rendering: pixelated;
 }
 
 .install-btn {
@@ -211,16 +212,13 @@ kbd {
 }
 
 .nomes .nome::before {
-    content: "₿";
-    display: inline-grid;
-    place-items: center;
+    content: "";
     width: 1.45em; height: 1.45em;
     flex: none;
-    border-radius: 50%;
-    font-size: .8rem;
-    font-weight: 800;
-    color: #1a1000;
-    background: radial-gradient(circle at 32% 28%, #ffd97a, var(--coin-2) 45%, var(--coin));
+    background-image: url("criptoicon.svg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
 }
 
 /* ---------- Botões de ação ---------- */
@@ -315,12 +313,401 @@ kbd {
     filter: brightness(1.07);
 }
 
+/* ---------- Botão flutuante + modal do editor ---------- */
+body.modal-aberto { overflow: hidden; }
+
+.fab {
+    position: fixed;
+    right: calc(1rem + env(safe-area-inset-right));
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    z-index: 40;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 52px;
+    padding: .8rem 1.25rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 183, 3, .6);
+    background: linear-gradient(135deg, var(--coin-2), var(--coin));
+    color: #1a1000;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .5), 0 0 0 4px rgba(247, 147, 26, .15);
+    transition: transform .12s, filter .2s;
+}
+.fab:hover { filter: brightness(1.07); }
+.fab:active { transform: scale(.97); }
+.fab:focus-visible, .insert-btn:focus-visible, .segmented-option:focus-visible, .modal-close:focus-visible,
+.btn-cancel:focus-visible, .btn-save:focus-visible, #adicionar-desafio:focus-visible,
+.remove-desafio:focus-visible {
+    outline: 3px solid var(--mint);
+    outline-offset: 2px;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+}
+.modal[hidden] { display: none !important; }
+
+.modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(2, 4, 10, .74);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.modal-box {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: min(100%, 880px);
+    max-height: calc(100dvh - 2rem);
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--surface-2), var(--surface));
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+}
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem .75rem;
+}
+.modal-header h2 { font-size: 1.35rem; }
+.modal-header p { color: var(--muted); margin-top: .3rem; line-height: 1.5; }
+
+.modal-close {
+    flex: none;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, .06);
+    color: var(--text);
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+}
+.modal-close:active { transform: scale(.95); }
+
+/* Corpo: texto à esquerda, desafios em menu lateral à direita */
+.modal-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 1.25rem;
+    overflow-y: auto;
+    padding: .75rem 1.5rem 1.25rem;
+}
+
+.modal-main label {
+    display: block;
+    font-weight: 800;
+    margin-bottom: .6rem;
+}
+
+.insert-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: .7rem;
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+.insert-btn {
+    min-height: 40px;
+    padding: .45rem .9rem;
+    border-radius: 999px;
+    border: 1.5px solid rgba(46, 230, 168, .5);
+    background: rgba(46, 230, 168, .10);
+    color: var(--mint);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color .2s, transform .12s;
+}
+.insert-btn:hover { background: rgba(46, 230, 168, .2); }
+.insert-btn:active { transform: scale(.96); }
+
+/* Botões de inserir em destaque: amigo em laranja, desafio em verde */
+.insert-btn.insert-amigo {
+    background: linear-gradient(135deg, var(--coin-2), var(--coin));
+    border-color: transparent;
+    color: #1a1000;
+    box-shadow: 0 6px 18px rgba(247, 147, 26, .35);
+}
+.insert-btn.insert-amigo:hover {
+    background: linear-gradient(135deg, var(--coin-2), var(--coin));
+    filter: brightness(1.08);
+}
+.insert-btn.insert-desafio {
+    background: linear-gradient(135deg, #3df0b6, #17c98a);
+    border-color: transparent;
+    color: #04231a;
+    box-shadow: 0 6px 18px rgba(46, 230, 168, .3);
+}
+.insert-btn.insert-desafio:hover {
+    background: linear-gradient(135deg, #3df0b6, #17c98a);
+    filter: brightness(1.08);
+}
+
+/* Valores destacados (prévia do editor) */
+.destaque-amigo { color: var(--coin-2); font-weight: 800; }
+.destaque-desafio { color: var(--mint); font-weight: 800; }
+
+/* Formato do arquivo (HTML/PDF) + toggle de destaque */
+.formato-opcoes {
+    margin-top: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .65rem;
+}
+.formato-label { font-weight: 800; }
+
+.segmented { display: flex; gap: .55rem; }
+.segmented-option {
+    flex: 1;
+    min-height: 48px;
+    padding: .75rem 1rem;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: rgba(0, 0, 0, .35);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform .12s;
+}
+.segmented-option:hover { background: rgba(255, 255, 255, .07); }
+.segmented-option:active { transform: scale(.97); }
+.segmented-option.ativo {
+    background: linear-gradient(135deg, var(--coin-2), var(--coin));
+    border-color: transparent;
+    color: #1a1000;
+}
+
+.destacar-opcao {
+    display: flex;
+    gap: .6rem;
+    align-items: flex-start;
+    cursor: pointer;
+    font-weight: 600;
+}
+.destacar-opcao input {
+    width: 22px; height: 22px;
+    flex: none;
+    margin-top: .1rem;
+    accent-color: var(--coin);
+    cursor: pointer;
+}
+.opcoes-hint { color: var(--muted); font-size: .88rem; line-height: 1.5; }
+
+#mensagem-modelo {
+    width: 100%;
+    min-height: 165px;
+    padding: .9rem 1rem;
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--text);
+    background: rgba(0, 0, 0, .35);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    outline: none;
+    resize: vertical;
+    transition: border-color .2s, box-shadow .2s;
+}
+#mensagem-modelo:focus {
+    border-color: var(--coin);
+    box-shadow: 0 0 0 4px rgba(247, 147, 26, .22);
+}
+
+.modal-preview {
+    margin-top: .8rem;
+    padding: .8rem 1rem;
+    border: 1px dashed rgba(255, 255, 255, .18);
+    border-radius: 12px;
+    color: var(--muted);
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.modal-preview span { color: var(--text); }
+
+/* Menu lateral de desafios */
+.modal-side {
+    background: rgba(255, 255, 255, .03);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1rem;
+    align-self: start;
+}
+.modal-side h3 { font-size: 1.1rem; }
+.side-hint { color: var(--muted); font-size: .88rem; line-height: 1.5; margin-top: .3rem; }
+
+.desafios-lista {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    list-style: none;
+    margin: 1rem 0;
+}
+.desafios-lista li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    padding: .45rem .45rem .45rem 1rem;
+    background: var(--surface-2);
+    border: 1px solid rgba(255, 183, 3, .35);
+    border-radius: 999px;
+    overflow-wrap: anywhere;
+}
+.desafios-lista li > span { flex: 1; }
+
+.remove-desafio {
+    flex: none;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 90, 90, .14);
+    color: #ff8a8a;
+    font-size: 1.15rem;
+    line-height: 1;
+    cursor: pointer;
+}
+.remove-desafio:active { transform: scale(.92); }
+
+.desafio-form {
+    display: flex;
+    gap: .55rem;
+}
+#novo-desafio {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    padding: .7rem .9rem;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--text);
+    background: rgba(0, 0, 0, .35);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    outline: none;
+}
+#novo-desafio:focus {
+    border-color: var(--coin);
+    box-shadow: 0 0 0 4px rgba(247, 147, 26, .22);
+}
+#novo-desafio::placeholder { color: var(--muted); }
+
+#adicionar-desafio {
+    flex: none;
+    min-height: 48px;
+    padding: .7rem 1.1rem;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--coin-2), var(--coin));
+    color: #1a1000;
+    font-family: inherit;
+    font-weight: 800;
+    cursor: pointer;
+}
+#adicionar-desafio:active { transform: scale(.97); }
+
+.modal-feedback {
+    min-height: 1.4em;
+    margin-top: .6rem;
+    color: var(--coin-2);
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: .8rem;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--border);
+}
+.btn-cancel, .btn-save {
+    min-height: 50px;
+    padding: .75rem 1.6rem;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform .12s, filter .2s, background-color .2s;
+}
+.btn-cancel {
+    background: transparent;
+    border: 1.5px solid var(--border);
+    color: var(--text);
+}
+.btn-cancel:hover { background: rgba(255, 255, 255, .07); }
+.btn-save {
+    border: none;
+    background: linear-gradient(135deg, var(--coin-2), var(--coin));
+    color: #1a1000;
+    box-shadow: 0 10px 26px rgba(247, 147, 26, .3);
+}
+.btn-save:hover { filter: brightness(1.07); }
+.btn-cancel:active, .btn-save:active { transform: scale(.97); }
+
+/* ---------- Rodapé (texto p/ SEO) ---------- */
+.footer {
+    width: min(100% - 2rem, 680px);
+    margin: 0 auto;
+    padding: 0 1rem 2rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: .95rem;
+    line-height: 1.65;
+}
+.footer p + p { margin-top: .5rem; }
+.footer code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .9em;
+}
+
 /* ---------- Mobile ---------- */
 @media (max-width: 480px) {
     .section {
         width: calc(100% - 1.25rem);
         margin-top: .75rem;
         border-radius: 18px;
+    }
+
+    .footer { width: calc(100% - 1.25rem); }
+
+    /* Modal vira folha inferior em telas pequenas */
+    .modal { place-items: end center; padding: 0; }
+    .modal-box {
+        width: 100%;
+        max-height: 94dvh;
+        border-radius: 22px 22px 0 0;
+    }
+    .modal-body { grid-template-columns: 1fr; padding: .75rem 1rem 1rem; }
+    .modal-actions { padding: 1rem; }
+    .modal-actions .btn-cancel, .modal-actions .btn-save { flex: 1; }
+
+    .fab {
+        right: calc(.75rem + env(safe-area-inset-right));
+        bottom: calc(.75rem + env(safe-area-inset-bottom));
     }
 
     /* Botões ocupam a largura toda: alvo de toque confortável */
@@ -334,7 +721,7 @@ kbd {
 
 @media (max-width: 340px) {
     .section { padding: 1rem .8rem; }
-    nav h2 { font-size: 1.05rem; }
+    nav h1 { font-size: 1.05rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

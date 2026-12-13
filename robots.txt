@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# Após definir o domínio de produção na Vercel, crie o sitemap.xml na raiz
+# (com a URL absoluta dele) e descomente a linha abaixo, por exemplo:
+# Sitemap: https://seu-dominio.vercel.app/sitemap.xml
